@@ -1,0 +1,180 @@
+/* Modern Navbar Styles */
+.navbar {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  background: #1976d2;
+  padding: 1rem 0;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar a {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 1.1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background 0.2s, color 0.2s;
+}
+.navbar a.active, .navbar a:hover {
+  background: #fff;
+  color: #1976d2;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: linear-gradient(120deg, #e0e7ff 0%, #f5f7fa 100%);
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+section {
+  background: #fff;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 10px;
+  max-width: 700px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+  transition: box-shadow 0.3s, transform 0.3s, background 0.4s;
+}
+section:hover {
+  box-shadow: 0 8px 24px rgba(25, 118, 210, 0.18), 0 1.5px 6px rgba(0,0,0,0.10);
+  transform: translateY(-4px) scale(1.02);
+}
+section.section-animate {
+  animation: sectionFadeSlide 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+  z-index: 2;
+  position: relative;
+}
+
+h1, h2, h3 {
+  color: #1976d2;
+}
+
+.skill-bar {
+  background: #e0e0e0;
+  border-radius: 6px;
+  height: 12px;
+  margin-bottom: 0.5rem;
+  width: 100%;
+}
+.skill-fill {
+  background: #1976d2;
+  height: 100%;
+  border-radius: 6px;
+}
+
+.project-card {
+  background: #f0f4fa;
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+  margin-bottom: 1.2rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.contact-links a {
+  display: inline-block;
+  margin-right: 1rem;
+  margin-bottom: 0.5rem;
+  color: #1976d2;
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+}
+.contact-links a:hover {
+  color: #0d47a1;
+}
+
+#home {
+  background: linear-gradient(135deg, #e3f0ff 0%, #f5faff 100%);
+  animation: fadeSlideIn 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+#home h1, #home p, #home .contact-links {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeUp 0.9s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+}
+#home h1 {
+  animation-delay: 0.2s;
+}
+#home p {
+  animation-delay: 0.5s;
+}
+#home .contact-links {
+  animation-delay: 0.8s;
+}
+
+@keyframes fadeSlideIn {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes sectionFadeSlide {
+  from {
+    opacity: 0.2;
+    transform: translateY(40px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Section-specific hover shadow and background color */
+#home:hover {
+  box-shadow: 0 8px 32px rgba(25, 118, 210, 0.25), 0 1.5px 6px rgba(0,0,0,0.10);
+  background: linear-gradient(135deg, #e3f0ff 0%, #b6d0ff 100%);
+}
+#about:hover {
+  box-shadow: 0 8px 32px rgba(255, 193, 7, 0.22), 0 1.5px 6px rgba(0,0,0,0.10);
+  background: linear-gradient(135deg, #fffbe7 0%, #ffe9b3 100%);
+}
+#skills:hover {
+  box-shadow: 0 8px 32px rgba(0, 200, 83, 0.22), 0 1.5px 6px rgba(0,0,0,0.10);
+  background: linear-gradient(135deg, #e7fff7 0%, #b2f7e7 100%);
+}
+#projects:hover {
+  box-shadow: 0 8px 32px rgba(156, 39, 176, 0.22), 0 1.5px 6px rgba(0,0,0,0.10);
+  background: linear-gradient(135deg, #f7e7ff 0%, #e1b3ff 100%);
+}
+#internships:hover {
+  box-shadow: 0 8px 32px rgba(3, 169, 244, 0.22), 0 1.5px 6px rgba(0,0,0,0.10);
+  background: linear-gradient(135deg, #e7f7ff 0%, #b3eaff 100%);
+}
+#achievements:hover {
+  box-shadow: 0 8px 32px rgba(255, 87, 34, 0.22), 0 1.5px 6px rgba(0,0,0,0.10);
+  background: linear-gradient(135deg, #fff0e7 0%, #ffd1b3 100%);
+}
+#contact:hover {
+  box-shadow: 0 8px 32px rgba(63, 81, 181, 0.22), 0 1.5px 6px rgba(0,0,0,0.10);
+  background: linear-gradient(135deg, #e7eaff 0%, #b3baff 100%);
+}
+
+body.section-bg-home {
+  background: linear-gradient(120deg, #e0e7ff 0%, #b6d0ff 100%);
+}
+body.section-bg-about {
+  background: linear-gradient(120deg, #fffbe7 0%, #ffe9b3 100%);
+}
+body.section-bg-skills {
+  background: linear-gradient(120deg, #e7fff7 0%, #b2f7e7 100%);
+}
+body.section-bg-projects {
+  background: linear-gradient(120deg, #f7e7ff 0%, #e1b3ff 100%);
+}
+body.section-bg-internships {
+  background: linear-gradient(120deg, #e7f7ff 0%, #b3eaff 100%);
+}
+body.section-bg-achievements {
+  background: linear-gradient(120deg, #fff0e7 0%, #ffd1b3 100%);
+}
+body.section-bg-contact {
+  background: linear-gradient(120deg, #e7eaff 0%, #b3baff 100%);
+}

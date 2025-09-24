@@ -1,0 +1,164 @@
+/* Section Layout */
+.home-section {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 60px 20px;
+  background: linear-gradient(135deg, #1976d2, #42a5f5);
+  color: white;
+}
+
+/* Flexbox Layout */
+.home-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  width: 100%;
+  flex-wrap: wrap;
+  gap: 40px;
+}
+
+/* Left text */
+.intro-text {
+  flex: 1 1 500px;
+}
+
+.intro-text h1 {
+  font-size: 2.5rem;
+  margin-bottom: 15px;
+}
+
+.intro-text h1 span {
+  color: #ffca28;
+}
+
+.intro-text h2 {
+  font-size: 1.6rem;
+  margin-bottom: 15px;
+  font-weight: 500;
+  color: #fff;
+}
+
+.intro-text p {
+  font-size: 1rem;
+  margin-bottom: 20px;
+  line-height: 1.6;
+  max-width: 500px;
+}
+
+/* Buttons */
+.home-buttons {
+  display: flex;
+  gap: 15px;
+}
+
+.btn {
+  padding: 10px 18px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.primary-btn {
+  background: #ffca28;
+  color: #333;
+}
+
+.primary-btn:hover {
+  background: #ffc107;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 2px solid white;
+  color: white;
+}
+
+.secondary-btn:hover {
+  background: white;
+  color: #1976d2;
+}
+
+/* Right image */
+.intro-image {
+  flex: 1 1 300px;
+  display: flex;
+  justify-content: center;
+}
+
+.intro-image img {
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  border: 5px solid white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.3);
+}
+
+/* Profile Picture */
+.profile-pic {
+  flex: 0 1 300px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.profile-pic img {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 6px solid #fff;
+  box-shadow: 0 8px 32px rgba(25, 118, 210, 0.2);
+  background: #fff;
+}
+
+/* Social Links */
+.social-links {
+  margin: 25px 0 18px 0;
+  display: flex;
+  gap: 18px;
+}
+
+.social-links img {
+  width: 32px;
+  height: 32px;
+  transition: transform 0.2s;
+}
+
+.social-links a:hover img {
+  transform: scale(1.15);
+}
+
+/* Call-to-Action Button */
+.cta-btn {
+  display: inline-block;
+  padding: 12px 32px;
+  background: #ffca28;
+  color: #1976d2;
+  border-radius: 30px;
+  font-weight: bold;
+  font-size: 1.1rem;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(25, 118, 210, 0.08);
+  transition: background 0.2s, color 0.2s;
+}
+
+.cta-btn:hover {
+  background: #1976d2;
+  color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 900px) {
+  .home-content {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+  .profile-pic {
+    margin-top: 20px;
+  }
+}

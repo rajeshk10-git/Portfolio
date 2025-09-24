@@ -1,0 +1,182 @@
+<!-- Navbar -->
+<nav class="navbar">
+  <a href="#home">Home</a>
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#internships">Internships</a>
+  <a href="#achievements">Achievements</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<script>
+// Smooth scroll and animate section on nav click
+const navLinks = document.querySelectorAll('.navbar a');
+const animateSection = (id) => {
+  const section = document.querySelector(id);
+  if (section) {
+    section.classList.remove('section-animate');
+    void section.offsetWidth; // trigger reflow
+    section.classList.add('section-animate');
+  }
+};
+navLinks.forEach(link => {
+  link.addEventListener('click', function(e) {
+    const href = this.getAttribute('href');
+    if (href && href.startsWith('#')) {
+      e.preventDefault();
+      document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+      animateSection(href);
+    }
+  });
+});
+
+// Section hover: change body background class
+const sectionIds = ['home','about','skills','projects','internships','achievements','contact'];
+sectionIds.forEach(id => {
+  const section = document.getElementById(id);
+  if (section) {
+    section.addEventListener('mouseenter', () => {
+      document.body.classList.remove(...sectionIds.map(s => 'section-bg-' + s));
+      document.body.classList.add('section-bg-' + id);
+    });
+    section.addEventListener('mouseleave', () => {
+      document.body.classList.remove('section-bg-' + id);
+    });
+  }
+});
+</script>
+
+<section id="home">
+  <h1>Hi, I'm <span style="color:#1976d2;">Rajesh Kumar</span></h1>
+  <p>Aspiring Software Engineer | Backend Developer | Problem Solver</p>
+  <div class="contact-links">
+    <a href="mailto:rk6961609@gmail.com">📧 rk6961609@gmail.com</a>
+    <a href="tel:+918859655962">📞 +91 8859655962</a>
+    <a href="https://linkedin.com/in/rajesh-kumar-368a27247/" target="_blank">💼 LinkedIn</a>
+    <a href="https://github.com/rajesh9368" target="_blank">🐙 GitHub</a>
+    <a href="https://leetcode.com/RAJEKUM/" target="_blank">💻 LeetCode</a>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About Me</h2>
+  <p>B.Tech in Information Technology, KIET Group of Institutions (2021–2025), CGPA: 7.7/10, Ghaziabad, Uttar Pradesh</p>
+  <p>12th Class, Army Public School, Meerut (2020–2021), 90%</p>
+  <p>10th Class, Army Public School, Meerut (2018–2019), 90%</p>
+  <h3>Certifications</h3>
+  <ul>
+    <li>Full Stack Web Development using Python on Django Framework (Premium Sirjii, Aug–Sep 2023)</li>
+    <li>Essentials Of DBMS (LinkedIn Learning, Oct–Nov 2023)</li>
+    <li>PCAP: Programming Essentials in Python (Cisco Virtual Academy, Aug–Jun 2024)</li>
+    <li>Java Object-Oriented Programming (LinkedIn Learning, Oct 2024)</li>
+    <li>Networking Essentials (Cisco, May 2024)</li>
+    <li>Cloud Computing (NPTEL, Nov 2024)</li>
+  </ul>
+</section>
+
+<section id="skills">
+  <h2>Technical Skills</h2>
+  <ul>
+    <li><strong>Languages:</strong> Java, Python, Django, HTML, CSS, SQL, JavaScript, TypeScript, C++</li>
+    <li><strong>Frameworks & Libraries:</strong> Angular, Django Rest Framework, Bootstrap, Node.js, Express.js</li>
+    <li><strong>Developer Tools:</strong> VS Code, PyCharm, IntelliJ IDE, Git, GitHub Desktop, Postman, Docker</li>
+    <li><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB</li>
+    <li><strong>Cloud & DevOps:</strong> AWS (basic), Heroku, Netlify</li>
+    <li><strong>Other:</strong> REST APIs, OOP, Data Structures & Algorithms, Linux</li>
+  </ul>
+  <h3>Skill Proficiency</h3>
+  <div class="skills-container">
+    <div>
+      <p>Python</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 90%;"></div></div>
+    </div>
+    <div>
+      <p>Django / DRF</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+    </div>
+    <div>
+      <p>Angular</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 75%;"></div></div>
+    </div>
+    <div>
+      <p>SQL</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+    </div>
+    <div>
+      <p>Java</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+    </div>
+    <div>
+      <p>JavaScript/TypeScript</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 70%;"></div></div>
+    </div>
+    <div>
+      <p>Node.js</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 65%;"></div></div>
+    </div>
+    <div>
+      <p>Git & GitHub</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 85%;"></div></div>
+    </div>
+    <div>
+      <p>Data Structures & Algorithms</p>
+      <div class="skill-bar"><div class="skill-fill" style="width: 80%;"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="project-card">
+    <h3>Attendance System (Python, OpenCV)</h3>
+    <ul>
+      <li>Developed a Python-based attendance system using OpenCV for facial recognition.</li>
+      <li>Accurately identified individuals by determining nodal points on the face.</li>
+      <li>Automated the process of marking attendance as present or absent.</li>
+    </ul>
+    <a href="https://github.com/rajesh9368" target="_blank">🔗 View on GitHub</a>
+  </div>
+  <div class="project-card">
+    <h3>Obstasafe Rails (IoT, Arduino, Python)</h3>
+    <ul>
+      <li>Detects obstacles on railway tracks and alerts the driver via a buzzer.</li>
+      <li>Sends real-time mobile alerts using the Blynk app.</li>
+    </ul>
+    <a href="https://github.com/rajesh9368" target="_blank">🔗 View on GitHub</a>
+  </div>
+</section>
+
+<section id="internships">
+  <h2>Internships</h2>
+  <div class="project-card">
+    <h3>Meta Scifor Technologies (Aug 2024 - Dec 2024)</h3>
+    <ul>
+      <li>Underwent training in Django and Django Rest Framework (DRF).</li>
+      <li>Built small projects involving RESTful APIs, user authentication and authorization, and CRUD operations.</li>
+      <li>Developed a To-Do List API-based project using DRF.</li>
+      <li>Worked on frontend tasks like creating dynamic webpages.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="achievements">
+  <h2>Co-Curricular Activities & Achievements</h2>
+  <ul>
+    <li>🏅 1st Rank at Departmental Level - Inter-College Technical Fest INNOTECH’24</li>
+    <li>📘 Solved more than 600+ programming problems at Leetcode Platform.</li>
+    <li>🔑 Earned Consistency Badge on LeetCode, GFG, Coding Ninjas</li>
+    <li>🛠️ Training in Full Stack development using Django Framework by O(1) Coding Club</li>
+  </ul>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact-links">
+    <a href="mailto:rk6961609@gmail.com">📧 rk6961609@gmail.com</a>
+    <a href="tel:+918859655962">📞 +91 8859655962</a>
+    <a href="https://linkedin.com/in/rajesh-kumar-368a27247/" target="_blank">💼 LinkedIn</a>
+    <a href="https://github.com/rajesh9368" target="_blank">🐙 GitHub</a>
+    <a href="https://leetcode.com/RAJEKUM/" target="_blank">💻 LeetCode</a>
+  </div>
+</section>
