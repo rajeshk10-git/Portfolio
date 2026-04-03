@@ -1,0 +1,112 @@
+name: PR Unit Tests
+
+on:
+  pull_request:
+    branches: [main, master]
+  push:
+    branches: [main, master]
+
+jobs:
+  unit-tests:
+    name: Unit Tests (full suite)
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      checks: write
+      pull-requests: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install karma-junit-reporter
+        run: npm install --save-dev karma-junit-reporter
+
+      - name: Create reports directory
+        run: mkdir -p reports
+
+      - name: Run full Angular test suite (Karma + Jasmine headless)
+        run: |
+          npx ng test \
+            --watch=false \
+            --browsers=ChromeHeadless \
+            --karma-config=karma.conf.ci.js \
+            --code-coverage
+        env:
+          CI: true
+
+      - name: Publish test report (annotates failures on Files tab)
+        uses: dorny/test-reporter@v1
+        if: always()
+        with:
+          name: Unit Test Results
+          path: reports/junit.xml
+          reporter: java-junit
+          fail-on-error: true
+
+      - name: Write summary to Actions run page
+        if: always()
+        run: |
+          node - >> $GITHUB_STEP_SUMMARY << 'EOF'
+          const fs = require('fs');
+          if (!fs.existsSync('reports/junit.xml')) {
+            console.log('## Unit Tests\nNo report found.');
+            process.exit(0);
+          }
+          const xml = fs.readFileSync('reports/junit.xml', 'utf8');
+          const total   = parseInt((xml.match(/tests="(\d+)"/)   || [,0])[1]);
+          const failed  = parseInt((xml.match(/failures="(\d+)"/) || [,0])[1]);
+          const errors  = parseInt((xml.match(/errors="(\d+)"/)   || [,0])[1]);
+          const skipped = parseInt((xml.match(/skipped="(\d+)"/)  || [,0])[1]);
+          const passed  = total - failed - errors - skipped;
+          console.log('## Unit Test Results');
+          console.log('| Total | Passed | Failed | Errors | Skipped |');
+          console.log('|-------|--------|--------|--------|---------|');
+          console.log(`| ${total} | ${passed} | ${failed} | ${errors} | ${skipped} |`);
+          const failMatches = [...xml.matchAll(/<testcase[^>]*name="([^"]+)"[^/]*>[\s\S]*?<(?:failure|error)/g)];
+          if (failMatches.length) {
+            console.log('\n### Failed Tests');
+            failMatches.forEach(m => console.log(`- \`${m[1]}\``));
+          }
+          EOF
+
+      - name: Post failure comment on PR
+        if: failure() && github.event_name == 'pull_request'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            if (!fs.existsSync('reports/junit.xml')) return;
+            const xml = fs.readFileSync('reports/junit.xml', 'utf8');
+            const failMatches = [...xml.matchAll(/<testcase[^>]*name="([^"]+)"[^/]*>[\s\S]*?<(?:failure|error)/g)];
+            const list = failMatches.map(m => `- \`${m[1]}\``).join('\n') || '- Check the Actions log for details.';
+            github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `## Unit Tests Failed\n\nThe following tests did not pass:\n\n${list}\n\n> Fix all failing tests before this PR can be merged.`
+            });
+
+  # ── Build only runs if unit tests are green ──────────────────────
+  build:
+    name: Build
+    needs: [unit-tests]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+      - run: npm ci
+      - run: npm run build

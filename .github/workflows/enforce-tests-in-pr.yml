@@ -1,0 +1,33 @@
+name: Enforce Tests In PR
+
+on:
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  check-tests-present:
+    name: Tests must be included
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check spec files exist for changed source files
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          # Angular source folders
+          SOURCE_DIRS: "src/app/"
+          # Angular test file pattern — all spec files end in .spec.ts
+          TEST_PATTERNS: ".spec.ts"
+          # Commit message keywords that bypass the requirement
+          SKIP_KEYWORDS: "[skip-tests] chore: docs: ci: style: refactor:"
+        run: python scripts/check_tests_in_pr.py
